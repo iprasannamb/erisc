@@ -5,7 +5,14 @@ load_dotenv()
 
 model="gemini-2.0-flash-lite"
 chatMod=ChatGoogleGenerativeAI(model=model)
-chats=[]
+
+context="You're a genius llm across every domain ." # Default context of AI
+chats=[SystemMessage(context)]
+
+context=input("Set the context of AI : ") # Allows user to set the context of AI
+if(not(context.isspace)):
+    chats=[SystemMessage(context)]
+
 while True:
     user=input("Prompt :")
     if(user.lower()=='exit'):
