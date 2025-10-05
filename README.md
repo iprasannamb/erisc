@@ -1,0 +1,3 @@
+# erisc
+
+## Simple conversational llm 
