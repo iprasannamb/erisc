@@ -1,6 +1,8 @@
 from langchain_core.messages import HumanMessage,SystemMessage,AIMessage
 from langchain_google_genai import ChatGoogleGenerativeAI
 from dotenv import load_dotenv
+import secrets
+import string
 load_dotenv()
 
 model="gemini-2.0-flash-lite"
@@ -13,12 +15,27 @@ context=input("Set the context of AI : ") # Allows user to set the context of AI
 if(not(context.isspace)):
     chats=[SystemMessage(context)]
 
-while True:
-    user=input("Prompt :")
-    if(user.lower()=='exit'):
-        break
-    chats.append(HumanMessage(user))
-    resAI=chatMod.invoke(chats).content
-    print(resAI)
-    chats.append(resAI)
+file = ''.join(secrets.choice(string.ascii_letters + string.digits) for _ in range(9)) # Random File Name
+
+fileName="New_"+file+".md"
+
+with open(fileName,"w") as fs:
+    fs.write(f"# New chat : {file} \n")
+
+try:
+    while True:
+        user=input("User :")
+        if(user.lower()=='exit'):
+            with open(fileName,"a") as fs:     
+                fs.write(f"\n ## End of the chat \n")
+            break
+        chats.append(HumanMessage(user))
+        resAI=chatMod.invoke(chats).content
+        chats.append(resAI)
+        with open(fileName,"a") as fs:     
+            fs.write(f"### {user} \n\n {resAI} ")  
+
+                        
+except Exception as error:
+    print(f"Unexpected error - {error}")
     
