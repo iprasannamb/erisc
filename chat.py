@@ -11,7 +11,7 @@ chatMod=ChatGoogleGenerativeAI(model=model)
 context="You're a genius llm across every domain ." # Default context of AI
 chats=[SystemMessage(context)]
 
-context=input("Set the context of AI : ") # Allows user to set the context of AI
+context=input("Add context to AI : ") # Allows user to set the context of AI
 if(not(context.isspace)):
     chats=[SystemMessage(context)]
 
@@ -34,7 +34,7 @@ try:
         chats.append(resAI)
         print(resAI)
         with open(fileName,"a") as fs:     
-            fs.write(f"### {user} \n\n {resAI} ")  
+            fs.write(f"### >> {user} \n\n {resAI} \n")  
 
                         
 except Exception as error:
