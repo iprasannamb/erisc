@@ -2,7 +2,9 @@
 
 ## Simple conversational llm 
 
+## Features 
 
+- Save the entire conversation into a Markdown file with a randomly generated filename.
 
 ## 📋 Requirements
 
