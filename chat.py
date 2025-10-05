@@ -32,6 +32,7 @@ try:
         chats.append(HumanMessage(user))
         resAI=chatMod.invoke(chats).content
         chats.append(resAI)
+        print(resAI)
         with open(fileName,"a") as fs:     
             fs.write(f"### {user} \n\n {resAI} ")  
 
