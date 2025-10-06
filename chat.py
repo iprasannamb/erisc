@@ -1,6 +1,7 @@
 from langchain_core.messages import HumanMessage,SystemMessage,AIMessage
 from langchain_google_genai import ChatGoogleGenerativeAI
 from dotenv import load_dotenv
+import os
 import secrets
 import string
 load_dotenv()
@@ -17,9 +18,10 @@ if(not(context.isspace)):
 
 file = ''.join(secrets.choice(string.ascii_letters + string.digits) for _ in range(9)) # Random File Name
 
-fileName="New_"+file+".md"
+fileName = os.path.join("chats", f"New_{file}.md")
+os.makedirs(os.path.dirname(fileName), exist_ok=True)
 
-with open(fileName,"w") as fs:
+with open(fileName,"w",encoding="utf-8") as fs:
     fs.write(f"# New chat : {file} \n")
 
 try:
