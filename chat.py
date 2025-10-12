@@ -28,14 +28,14 @@ try:
     while True:
         user=input("User :")
         if(user.lower()=='exit'):
-            with open(fileName,"a") as fs:     
+            with open(fileName,"a",encoding="utf-8") as fs:     
                 fs.write(f"\n ## End of the chat \n")
             break
         chats.append(HumanMessage(user))
         resAI=chatMod.invoke(chats).content
         chats.append(resAI)
         print(resAI)
-        with open(fileName,"a") as fs:     
+        with open(fileName,"a",encoding="utf-8") as fs:     
             fs.write(f"### >> {user} \n\n {resAI} \n")  
 
                         
